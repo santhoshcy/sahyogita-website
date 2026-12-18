@@ -14,13 +14,13 @@ window.SG = window.SG || {};
 
 SG.config = Object.freeze({
   /** Firebase web-app configuration. */
-  firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: "",
+    firebase: {
+    apiKey: "AIzaSyCG_LVXReoDxkZu3FgHTqbhqK4_xW2Ic60",
+    authDomain: "sahyogita-ngo.firebaseapp.com",
+    projectId: "sahyogita-ngo",
+    storageBucket: "sahyogita-ngo.firebasestorage.app",
+    messagingSenderId: "540239191484",
+    appId: "1:540239191484:web:dcd4fd11355f0c67015fb9",
   },
 
   /** Firebase JS SDK version loaded from the gstatic CDN (compat build). */
