@@ -26,10 +26,10 @@ SG.config = Object.freeze({
   /** Firebase JS SDK version loaded from the gstatic CDN (compat build). */
   firebaseSdkVersion: "10.14.1",
 
-  /** Cloudinary unsigned-upload settings (used by the admin portal). */
+   /** Cloudinary unsigned-upload settings (used by the admin portal). */
   cloudinary: {
-    cloudName: "",
-    uploadPreset: "",
+    cloudName: "eoffqtd0",
+    uploadPreset: "sahyogita_unsigned",
   },
 
   /** How many items the home page shows per section; the rest are on inner pages. */
