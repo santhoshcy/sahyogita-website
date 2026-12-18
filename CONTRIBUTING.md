@@ -34,6 +34,8 @@ Pages load scripts in this order. Respect it when adding files:
 <script src="assets/js/site/home.js"></script>   <!-- page-specific -->
 ```
 
+Admin pages (`admin/app.html`) load: `config.js` → `sample-data.js` → `core/utils.js` → `core/data.js` → `admin/schemas.js` → `admin/store.js` → `admin/images.js` → `admin/forms.js` → `admin/views.js` → `admin/portal.js`.
+
 ## Adding a new home-page section
 
 1. Add the fields to `docs/DATA_MODEL.md`.
@@ -41,7 +43,7 @@ Pages load scripts in this order. Respect it when adding files:
 3. Add an empty `<section id="…" data-section>` container to `index.html`.
 4. Write a renderer in `assets/js/site/home.js` that returns early (hiding the section) when the data is empty.
 5. Add styles to `assets/css/site.css` using existing tokens.
-6. Add a matching editor in the admin portal.
+6. Add the fields to the matching schema in `assets/js/admin/schemas.js` (or a new schema to `ORDER`). The portal builds the editor automatically.
 7. Record the change in `CHANGELOG.md`.
 
 ## Git workflow

@@ -66,7 +66,7 @@ All content is stored in Firestore. `data/sample-data.js` mirrors **exactly** th
 | `transactions` | Income and expense ledger | `date`, `kind`, `categoryId`, `amount` (integer **paise**), `description`, `reference`, `mode` (cash/bank/UPI), `verified` |
 | `employees` | Staff records | `name`, `designation`, `phone`, `email`, `joiningDate`, `status` (`active` \| `inactive`), `notes` |
 | `records` | General organisational records | `title`, `type`, `date`, `details`, `tags[]` |
-| `activityLog` | Audit trail of portal actions | `at`, `by`, `action`, `target` |
+| `activityLog` | Audit trail of portal actions (append-only) | `at`, `by` (UID), `byName`, `action`, `target` |
 
 > Money is stored as integer **paise** (₹1 = 100) to avoid floating-point rounding errors.
 
