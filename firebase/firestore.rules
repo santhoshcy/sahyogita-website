@@ -1,0 +1,82 @@
+rules_version = '2';
+
+// Sahyogita – Cloud Firestore security rules.
+// Deploy: Firebase console → Firestore Database → Rules → paste this file → Publish.
+// Keep this file in sync with what is published; it is the source of truth.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // An admin is a signed-in user with an active document in /admins/{uid}.
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    // ---------- Public website content ----------
+
+    // Site-wide settings and page copy: anyone can read, only admins can write.
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /pages/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Content lists: visitors see published items only; admins see and edit everything.
+    // The wildcard only grants access for the collections named in contentCollection().
+    function contentCollection(name) {
+      return name in ['programs', 'impact', 'projects', 'stories', 'team', 'gallery', 'news'];
+    }
+    match /{collection}/{docId} {
+      allow read: if contentCollection(collection)
+        && (resource.data.published == true || isAdmin());
+      allow create, update: if contentCollection(collection)
+        && isAdmin() && request.resource.data.published is bool;
+      allow delete: if contentCollection(collection) && isAdmin();
+    }
+
+    // ---------- Private data (admins only) ----------
+
+    match /admins/{uid} {
+      // A user may read their own admin record (used to check portal access after login).
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /transactions/{docId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.amount is int
+        && request.resource.data.amount >= 0
+        && request.resource.data.kind in ['income', 'expense'];
+    }
+
+    match /categories/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /employees/{docId} {
+      allow read, write: if isAdmin();
+    }
+    match /records/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Audit trail: admins can add and read entries, but nobody can change or delete them.
+    match /activityLog/{docId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Everything else is denied by default.
+  }
+}
